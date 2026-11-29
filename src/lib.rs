@@ -468,6 +468,26 @@ pub fn greet_all(names: &[&str]) -> Vec<String> {
     greetings
 }
 
+/// Greet the name at `index`, if that position exists.
+///
+/// `get` borrows the name at `index` as `Some`. Indexes start at 0. `None`
+/// means `index` is past the end. `names[index]` would panic there instead of
+/// returning `None`. `greet_all` walks every name. The caller keeps `names`.
+///
+/// ```
+/// assert_eq!(
+///     greet::greet_at(&["Ada", "Grace"], 0),
+///     Some(String::from("Hello, Ada!"))
+/// );
+/// assert_eq!(greet::greet_at(&["Ada", "Grace"], 2), None);
+/// ```
+pub fn greet_at(names: &[&str], index: usize) -> Option<String> {
+    match names.get(index) {
+        Some(name) => Some(greet(name)),
+        None => None,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -672,5 +692,14 @@ mod tests {
         assert_eq!(greet_all(&["Ada", "Grace", "Lin"]), expected);
         let empty: Vec<String> = Vec::new();
         assert_eq!(greet_all(&[]), empty);
+    }
+
+    #[test]
+    fn greet_at_is_some_inside_the_slice_and_none_past_the_end() {
+        let names = ["Ada", "Grace"];
+        assert_eq!(greet_at(&names, 0), Some(String::from("Hello, Ada!")));
+        assert_eq!(greet_at(&names, 1), Some(String::from("Hello, Grace!")));
+        assert_eq!(greet_at(&names, 2), None);
+        assert_eq!(names, ["Ada", "Grace"]);
     }
 }
