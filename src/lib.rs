@@ -488,6 +488,25 @@ pub fn greet_at(names: &[&str], index: usize) -> Option<String> {
     }
 }
 
+/// Greet the name at `index`.
+///
+/// `names[index]` borrows that name. Indexes start at 0. The return type is
+/// `String`, not `Option`. An index past the end panics. `greet_at` uses
+/// `get` and returns `None` for that same index. The caller keeps `names`.
+///
+/// ```
+/// assert_eq!(greet::greet_nth(&["Ada", "Grace"], 1), "Hello, Grace!");
+/// ```
+///
+/// This panics because `1` is past the only name:
+///
+/// ```should_panic
+/// let _ = greet::greet_nth(&["Ada"], 1);
+/// ```
+pub fn greet_nth(names: &[&str], index: usize) -> String {
+    greet(names[index])
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -701,5 +720,18 @@ mod tests {
         assert_eq!(greet_at(&names, 1), Some(String::from("Hello, Grace!")));
         assert_eq!(greet_at(&names, 2), None);
         assert_eq!(names, ["Ada", "Grace"]);
+    }
+
+    #[test]
+    fn greet_nth_indexes_one_name() {
+        let names = ["Ada", "Grace"];
+        assert_eq!(greet_nth(&names, 1), "Hello, Grace!");
+        assert_eq!(names, ["Ada", "Grace"]);
+    }
+
+    #[test]
+    #[should_panic]
+    fn greet_nth_panics_when_the_index_is_past_the_end() {
+        let _ = greet_nth(&["Ada"], 1);
     }
 }
