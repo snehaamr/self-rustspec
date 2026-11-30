@@ -226,6 +226,15 @@ pub fn greet_each(names: &[&str]) -> Vec<String> {
     names.iter().map(|name| greet(name)).collect()
 }
 
+// filter drops blanks. it runs when collect does, same as map.
+pub fn greet_filled(names: &[&str]) -> Vec<String> {
+    names
+        .iter()
+        .filter(|name| !name.trim().is_empty())
+        .map(|name| greet(name.trim()))
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -473,5 +482,14 @@ mod tests {
         let empty: Vec<String> = Vec::new();
         assert_eq!(greet_each(&[]), empty);
         assert_eq!(names, ["Ada", "Grace"]);
+    }
+
+    #[test]
+    fn skip_blanks() {
+        assert_eq!(
+            greet_filled(&[" Ada ", "  ", "Grace"]),
+            vec!["Hello, Ada!".to_string(), "Hello, Grace!".to_string()]
+        );
+        assert!(greet_filled(&["  ", ""]).is_empty());
     }
 }
