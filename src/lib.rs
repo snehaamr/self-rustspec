@@ -507,6 +507,25 @@ pub fn greet_nth(names: &[&str], index: usize) -> String {
     greet(names[index])
 }
 
+/// Greet the names from `start` up to, but not including, `end`.
+///
+/// `names[start..end]` borrows that part of the slice. `start` is included
+/// and `end` is not, so `1..3` is indexes 1 and 2. `greet_nth` borrows one
+/// name with `names[index]`. The caller keeps `names`. A range past the end
+/// panics.
+///
+/// ```
+/// let mut expected = Vec::new();
+/// expected.push(String::from("Hello, Grace!"));
+/// expected.push(String::from("Hello, Lin!"));
+/// assert_eq!(greet::greet_range(&["Ada", "Grace", "Lin"], 1, 3), expected);
+/// let empty: Vec<String> = Vec::new();
+/// assert_eq!(greet::greet_range(&["Ada", "Grace", "Lin"], 1, 1), empty);
+/// ```
+pub fn greet_range(names: &[&str], start: usize, end: usize) -> Vec<String> {
+    greet_all(&names[start..end])
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -733,5 +752,17 @@ mod tests {
     #[should_panic]
     fn greet_nth_panics_when_the_index_is_past_the_end() {
         let _ = greet_nth(&["Ada"], 1);
+    }
+
+    #[test]
+    fn greet_range_includes_start_and_excludes_end() {
+        let names = ["Ada", "Grace", "Lin"];
+        let mut expected = Vec::new();
+        expected.push(String::from("Hello, Grace!"));
+        expected.push(String::from("Hello, Lin!"));
+        assert_eq!(greet_range(&names, 1, 3), expected);
+        let empty: Vec<String> = Vec::new();
+        assert_eq!(greet_range(&names, 1, 1), empty);
+        assert_eq!(names, ["Ada", "Grace", "Lin"]);
     }
 }
