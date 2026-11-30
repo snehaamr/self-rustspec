@@ -526,6 +526,25 @@ pub fn greet_range(names: &[&str], start: usize, end: usize) -> Vec<String> {
     greet_all(&names[start..end])
 }
 
+/// Greet every borrowed name by mapping, then collecting.
+///
+/// `iter` borrows each name. `map` turns that name into a greeting. The
+/// closure does not run until `collect` asks for the greetings and builds
+/// the `Vec`. `greet_all` does the same work with `for` and `push`. The
+/// caller keeps `names`. An empty slice collects into an empty list.
+///
+/// ```
+/// let mut expected = Vec::new();
+/// expected.push(String::from("Hello, Ada!"));
+/// expected.push(String::from("Hello, Grace!"));
+/// assert_eq!(greet::greet_each(&["Ada", "Grace"]), expected);
+/// let empty: Vec<String> = Vec::new();
+/// assert_eq!(greet::greet_each(&[]), empty);
+/// ```
+pub fn greet_each(names: &[&str]) -> Vec<String> {
+    names.iter().map(|name| greet(name)).collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -764,5 +783,14 @@ mod tests {
         let empty: Vec<String> = Vec::new();
         assert_eq!(greet_range(&names, 1, 1), empty);
         assert_eq!(names, ["Ada", "Grace", "Lin"]);
+    }
+
+    #[test]
+    fn greet_each_maps_then_collects() {
+        let names = ["Ada", "Grace"];
+        assert_eq!(greet_each(&names), greet_all(&names));
+        let empty: Vec<String> = Vec::new();
+        assert_eq!(greet_each(&[]), empty);
+        assert_eq!(names, ["Ada", "Grace"]);
     }
 }
