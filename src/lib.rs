@@ -235,6 +235,21 @@ pub fn greet_filled(names: &[&str]) -> Vec<String> {
         .collect()
 }
 
+// None drops the name. Some keeps the greeting. one step, not filter then map.
+pub fn greet_kept(names: &[&str]) -> Vec<String> {
+    names
+        .iter()
+        .filter_map(|name| {
+            let name = name.trim();
+            if name.is_empty() {
+                None
+            } else {
+                Some(greet(name))
+            }
+        })
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -491,5 +506,12 @@ mod tests {
             vec!["Hello, Ada!".to_string(), "Hello, Grace!".to_string()]
         );
         assert!(greet_filled(&["  ", ""]).is_empty());
+    }
+
+    #[test]
+    fn kept_matches_filled() {
+        let names = [" Ada ", "  ", "Grace"];
+        assert_eq!(greet_kept(&names), greet_filled(&names));
+        assert!(greet_kept(&["", "  "]).is_empty());
     }
 }
