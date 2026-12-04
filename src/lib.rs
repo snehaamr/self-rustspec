@@ -259,6 +259,11 @@ pub fn greet_numbered(names: &[&str]) -> Vec<(usize, String)> {
         .collect()
 }
 
+// first match, or None. stops there. enumerate walks every name.
+pub fn find_name(names: &[&str], wanted: &str) -> Option<usize> {
+    names.iter().position(|name| *name == wanted)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -534,5 +539,13 @@ mod tests {
             ]
         );
         assert!(greet_numbered(&[]).is_empty());
+    }
+
+    #[test]
+    fn find_grace() {
+        let names = ["Ada", "Grace", "Grace"];
+        assert_eq!(find_name(&names, "Grace"), Some(1));
+        assert_eq!(find_name(&names, "Ada"), Some(0));
+        assert_eq!(find_name(&names, "Lin"), None);
     }
 }
