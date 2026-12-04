@@ -250,6 +250,15 @@ pub fn greet_kept(names: &[&str]) -> Vec<String> {
         .collect()
 }
 
+// (index, name). indexes start at 0.
+pub fn greet_numbered(names: &[&str]) -> Vec<(usize, String)> {
+    names
+        .iter()
+        .enumerate()
+        .map(|(index, name)| (index, greet(name)))
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -513,5 +522,17 @@ mod tests {
         let names = [" Ada ", "  ", "Grace"];
         assert_eq!(greet_kept(&names), greet_filled(&names));
         assert!(greet_kept(&["", "  "]).is_empty());
+    }
+
+    #[test]
+    fn numbered() {
+        assert_eq!(
+            greet_numbered(&["Ada", "Grace"]),
+            vec![
+                (0, "Hello, Ada!".to_string()),
+                (1, "Hello, Grace!".to_string())
+            ]
+        );
+        assert!(greet_numbered(&[]).is_empty());
     }
 }
