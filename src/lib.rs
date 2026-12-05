@@ -269,6 +269,11 @@ pub fn all_short(names: &[&str], limit: usize) -> bool {
     names.iter().all(|name| name.len() <= limit)
 }
 
+// true when one name is too long. an empty slice is false: nothing matched.
+pub fn any_long(names: &[&str], limit: usize) -> bool {
+    names.iter().any(|name| name.len() > limit)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -559,5 +564,12 @@ mod tests {
         assert!(all_short(&["Ada", "Grace"], 5));
         assert!(!all_short(&["Ada", "Grace"], 4));
         assert!(all_short(&[], 0));
+    }
+
+    #[test]
+    fn one_name_too_long() {
+        assert!(any_long(&["Ada", "Grace"], 4));
+        assert!(!any_long(&["Ada", "Grace"], 5));
+        assert!(!any_long(&[], 0));
     }
 }
