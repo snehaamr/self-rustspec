@@ -264,6 +264,11 @@ pub fn find_name(names: &[&str], wanted: &str) -> Option<usize> {
     names.iter().position(|name| *name == wanted)
 }
 
+// true when every name fits. an empty slice is true: nothing failed.
+pub fn all_short(names: &[&str], limit: usize) -> bool {
+    names.iter().all(|name| name.len() <= limit)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -547,5 +552,12 @@ mod tests {
         assert_eq!(find_name(&names, "Grace"), Some(1));
         assert_eq!(find_name(&names, "Ada"), Some(0));
         assert_eq!(find_name(&names, "Lin"), None);
+    }
+
+    #[test]
+    fn every_name_fits() {
+        assert!(all_short(&["Ada", "Grace"], 5));
+        assert!(!all_short(&["Ada", "Grace"], 4));
+        assert!(all_short(&[], 0));
     }
 }
