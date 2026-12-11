@@ -274,6 +274,14 @@ pub fn any_long(names: &[&str], limit: usize) -> bool {
     names.iter().any(|name| name.len() > limit)
 }
 
+// first name past the limit, greeted. None if every name fits. any only says yes or no.
+pub fn greet_long(names: &[&str], limit: usize) -> Option<String> {
+    match names.iter().find(|name| name.len() > limit) {
+        Some(name) => Some(greet(name)),
+        None => None,
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -571,5 +579,15 @@ mod tests {
         assert!(any_long(&["Ada", "Grace"], 4));
         assert!(!any_long(&["Ada", "Grace"], 5));
         assert!(!any_long(&[], 0));
+    }
+
+    #[test]
+    fn first_long_name() {
+        assert_eq!(
+            greet_long(&["Ada", "Grace", "Lin"], 4),
+            Some("Hello, Grace!".to_string())
+        );
+        assert_eq!(greet_long(&["Ada", "Grace"], 5), None);
+        assert_eq!(greet_long(&[], 0), None);
     }
 }
