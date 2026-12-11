@@ -282,6 +282,11 @@ pub fn greet_long(names: &[&str], limit: usize) -> Option<String> {
     }
 }
 
+// running total of the lengths. starts at 0. an empty slice stays 0.
+pub fn total_len(names: &[&str]) -> usize {
+    names.iter().fold(0, |sum, name| sum + name.len())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -589,5 +594,11 @@ mod tests {
         );
         assert_eq!(greet_long(&["Ada", "Grace"], 5), None);
         assert_eq!(greet_long(&[], 0), None);
+    }
+
+    #[test]
+    fn lengths_add_up() {
+        assert_eq!(total_len(&["Ada", "Grace"]), 8);
+        assert_eq!(total_len(&[]), 0);
     }
 }
