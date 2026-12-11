@@ -287,6 +287,11 @@ pub fn total_len(names: &[&str]) -> usize {
     names.iter().fold(0, |sum, name| sum + name.len())
 }
 
+// first n greetings. a shorter slice just ends. indexing past the end would panic.
+pub fn greet_first(names: &[&str], n: usize) -> Vec<String> {
+    names.iter().take(n).map(|name| greet(name)).collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -600,5 +605,15 @@ mod tests {
     fn lengths_add_up() {
         assert_eq!(total_len(&["Ada", "Grace"]), 8);
         assert_eq!(total_len(&[]), 0);
+    }
+
+    #[test]
+    fn first_few() {
+        assert_eq!(
+            greet_first(&["Ada", "Grace", "Lin"], 2),
+            vec!["Hello, Ada!".to_string(), "Hello, Grace!".to_string()]
+        );
+        assert_eq!(greet_first(&["Ada"], 5), vec!["Hello, Ada!".to_string()]);
+        assert!(greet_first(&["Ada", "Grace"], 0).is_empty());
     }
 }
