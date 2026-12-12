@@ -292,6 +292,11 @@ pub fn greet_first(names: &[&str], n: usize) -> Vec<String> {
     names.iter().take(n).map(|name| greet(name)).collect()
 }
 
+// drop the first n, greet the rest. skipping past the end is an empty list.
+pub fn greet_rest(names: &[&str], n: usize) -> Vec<String> {
+    names.iter().skip(n).map(|name| greet(name)).collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -615,5 +620,18 @@ mod tests {
         );
         assert_eq!(greet_first(&["Ada"], 5), vec!["Hello, Ada!".to_string()]);
         assert!(greet_first(&["Ada", "Grace"], 0).is_empty());
+    }
+
+    #[test]
+    fn after_the_first() {
+        assert_eq!(
+            greet_rest(&["Ada", "Grace", "Lin"], 1),
+            vec!["Hello, Grace!".to_string(), "Hello, Lin!".to_string()]
+        );
+        assert!(greet_rest(&["Ada"], 5).is_empty());
+        assert_eq!(
+            greet_rest(&["Ada", "Grace"], 0),
+            greet_all(&["Ada", "Grace"])
+        );
     }
 }
