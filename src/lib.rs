@@ -297,6 +297,11 @@ pub fn greet_rest(names: &[&str], n: usize) -> Vec<String> {
     names.iter().skip(n).map(|name| greet(name)).collect()
 }
 
+// last name first. take and skip still go front to back.
+pub fn greet_backwards(names: &[&str]) -> Vec<String> {
+    names.iter().rev().map(|name| greet(name)).collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -633,5 +638,18 @@ mod tests {
             greet_rest(&["Ada", "Grace"], 0),
             greet_all(&["Ada", "Grace"])
         );
+    }
+
+    #[test]
+    fn last_name_first() {
+        assert_eq!(
+            greet_backwards(&["Ada", "Grace", "Lin"]),
+            vec![
+                "Hello, Lin!".to_string(),
+                "Hello, Grace!".to_string(),
+                "Hello, Ada!".to_string()
+            ]
+        );
+        assert!(greet_backwards(&[]).is_empty());
     }
 }
