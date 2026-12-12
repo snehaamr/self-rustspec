@@ -302,6 +302,15 @@ pub fn greet_backwards(names: &[&str]) -> Vec<String> {
     names.iter().rev().map(|name| greet(name)).collect()
 }
 
+// pair each title with a name. stops when the shorter list ends.
+pub fn greet_with(titles: &[&str], names: &[&str]) -> Vec<String> {
+    titles
+        .iter()
+        .zip(names)
+        .map(|(title, name)| format!("Hello, {title} {name}!"))
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -651,5 +660,14 @@ mod tests {
             ]
         );
         assert!(greet_backwards(&[]).is_empty());
+    }
+
+    #[test]
+    fn titles_with_names() {
+        assert_eq!(
+            greet_with(&["Dr", "Ms"], &["Ada", "Grace", "Lin"]),
+            vec!["Hello, Dr Ada!".to_string(), "Hello, Ms Grace!".to_string()]
+        );
+        assert!(greet_with(&[], &["Ada"]).is_empty());
     }
 }
