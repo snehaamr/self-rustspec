@@ -311,6 +311,11 @@ pub fn greet_with(titles: &[&str], names: &[&str]) -> Vec<String> {
         .collect()
 }
 
+// greet the first list, then the second. zip would pair them instead.
+pub fn greet_then(first: &[&str], second: &[&str]) -> Vec<String> {
+    first.iter().chain(second).map(|name| greet(name)).collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -669,5 +674,18 @@ mod tests {
             vec!["Hello, Dr Ada!".to_string(), "Hello, Ms Grace!".to_string()]
         );
         assert!(greet_with(&[], &["Ada"]).is_empty());
+    }
+
+    #[test]
+    fn one_list_then_the_other() {
+        assert_eq!(
+            greet_then(&["Ada"], &["Grace", "Lin"]),
+            vec![
+                "Hello, Ada!".to_string(),
+                "Hello, Grace!".to_string(),
+                "Hello, Lin!".to_string()
+            ]
+        );
+        assert_eq!(greet_then(&[], &["Ada"]), vec!["Hello, Ada!".to_string()]);
     }
 }
