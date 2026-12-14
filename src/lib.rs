@@ -325,6 +325,14 @@ pub fn greet_words(lines: &[&str]) -> Vec<String> {
         .collect()
 }
 
+// short names first, long names second. order inside each list stays.
+pub fn split_by_len(names: &[&str], limit: usize) -> (Vec<String>, Vec<String>) {
+    names
+        .iter()
+        .map(|name| name.to_string())
+        .partition(|name| name.len() <= limit)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -709,5 +717,15 @@ mod tests {
             ]
         );
         assert!(greet_words(&["  ", ""]).is_empty());
+    }
+
+    #[test]
+    fn short_and_long_names() {
+        let (short, long) = split_by_len(&["Ada", "Grace", "Lin"], 3);
+        assert_eq!(short, vec!["Ada".to_string(), "Lin".to_string()]);
+        assert_eq!(long, vec!["Grace".to_string()]);
+        let (short, long) = split_by_len(&[] as &[&str], 3);
+        assert!(short.is_empty());
+        assert!(long.is_empty());
     }
 }
