@@ -316,6 +316,15 @@ pub fn greet_then(first: &[&str], second: &[&str]) -> Vec<String> {
     first.iter().chain(second).map(|name| greet(name)).collect()
 }
 
+// each line can hold several words. they land in one list. map would nest the splits.
+pub fn greet_words(lines: &[&str]) -> Vec<String> {
+    lines
+        .iter()
+        .flat_map(|line| line.split_whitespace())
+        .map(greet)
+        .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -687,5 +696,18 @@ mod tests {
             ]
         );
         assert_eq!(greet_then(&[], &["Ada"]), vec!["Hello, Ada!".to_string()]);
+    }
+
+    #[test]
+    fn words_from_each_line() {
+        assert_eq!(
+            greet_words(&["Ada Grace", "  Lin"]),
+            vec![
+                "Hello, Ada!".to_string(),
+                "Hello, Grace!".to_string(),
+                "Hello, Lin!".to_string()
+            ]
+        );
+        assert!(greet_words(&["  ", ""]).is_empty());
     }
 }
